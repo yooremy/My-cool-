@@ -1,0 +1,160 @@
+<script>
+    // Configured Telegram Destination Link
+    const telegramLink = "https://t.me/tickethub_checkout";
+
+    const masterCelebrityDataset = [
+        { name: "Taylor Swift", status: "Eras Tour Elite", vip: { day: "FRI", date: "Jul 17", time: "3:00pm", title: "Backstage Ultimate Meet & Greet Experience", venue: "Wembley Stadium • London, UK", rate: 750, badge: "Diamond VIP", views: 240 }, std: { day: "FRI", date: "Jul 17", time: "6:30pm", title: "General Admission Floor Stadium Ticket", venue: "Wembley Stadium • London, UK", rate: 195, badge: "Resale Active", views: 480 } },
+        { name: "Billie Eilish", status: "Hit Me Hard Tour", vip: { day: "TUE", date: "Jul 21", time: "4:00pm", title: "Exclusive Pre-Show Lounge + Photo Meet", venue: "Madison Square Garden • New York, NY", rate: 680, badge: "Eco VIP Pass", views: 95 }, std: { day: "TUE", date: "Jul 21", time: "7:30pm", title: "Standard Level Arena Bowl Admission", venue: "Madison Square Garden • New York, NY", rate: 115, badge: "Selling Fast", views: 180 } },
+        { name: "Travis Scott", status: "Circus Maximus Live", vip: { day: "SAT", date: "Jul 25", time: "4:30pm", title: "Cactus Jack Backstage Meet & Greet Experience", venue: "MetLife Stadium • East Rutherford, NJ", rate: 700, badge: "Rage Elite Pass", views: 154 }, std: { day: "SAT", date: "Jul 25", time: "8:00pm", title: "Main Floor General Seating Pass", venue: "MetLife Stadium • East Rutherford, NJ", rate: 140, badge: "High Demand", views: 310 } },
+        { name: "The Weeknd", status: "After Hours Legacy", vip: { day: "WED", date: "Jul 29", time: "4:00pm", title: "VIP Hospitality Lounge Meet & Pass", venue: "Allianz Arena • Munich, Germany", rate: 730, badge: "XO Premium", views: 112 }, std: { day: "WED", date: "Jul 29", time: "7:00pm", title: "Standard Lower Tier Entry Ticket", venue: "Allianz Arena • Munich, Germany", rate: 125, badge: "Verified Live", views: 190 } },
+        { name: "Post Malone", status: "A Night With Posty", vip: { day: "FRI", date: "Jul 31", time: "3:30pm", title: "Official Green Room Meet & Greet Pass", venue: "Dos Equis Pavilion • Dallas, TX", rate: 640, badge: "All-Access Host", views: 78 }, std: { day: "FRI", date: "Jul 31", time: "7:00pm", title: "Standard Lawn/Pavilion Combo Pass", venue: "Dos Equis Pavilion • Dallas, TX", rate: 85, badge: "Best Value", views: 145 } },
+        { name: "Drake", status: "It's All A Blur Tour", vip: { day: "SUN", date: "Aug 02", time: "5:00pm", title: "OVO Backstage Meet & Reception Suite", venue: "Scotiabank Arena • Toronto, ON", rate: 750, badge: "OVO Elite Access", views: 189 }, std: { day: "SUN", date: "Aug 02", time: "8:00pm", title: "Standard Level Concourse Area Pass", venue: "Scotiabank Arena • Toronto, ON", rate: 160, badge: "Resale Hot", views: 290 } },
+        { name: "Justin Bieber", status: "Justice Special Return", vip: { day: "THU", date: "Aug 06", time: "4:00pm", title: "VIP Autograph Session & Meet Package", venue: "Crypto.com Arena • Los Angeles, CA", rate: 710, badge: "Belieber Pass", views: 143 }, std: { day: "THU", date: "Aug 06", time: "7:30pm", title: "Standard Arena Reserved Floor Seat", venue: "Crypto.com Arena • Los Angeles, CA", rate: 130, badge: "Almost Full", views: 210 } },
+        { name: "Zach Bryan", status: "The Quittin Time Tour", vip: { day: "SAT", date: "Jul 18", time: "3:30pm", title: "Backstage Meet & Greet Pass", venue: "MetLife Stadium • East Rutherford, NJ", rate: 750, badge: "Global Icon Access", views: 42 }, std: { day: "SAT", date: "Jul 18", time: "6:00pm", title: "Standard Admission Arena Pass", venue: "MetLife Stadium • East Rutherford, NJ", rate: 165, badge: "Resale Active", views: 145 } },
+        { name: "Morgan Wallen", status: "One Night At A Time", vip: { day: "SAT", date: "Aug 01", time: "3:00pm", title: "Official Meet & Greet VIP Experience", venue: "Lincoln Financial Field • Philadelphia, PA", rate: 700, badge: "Top Tier Elite", views: 67 }, std: { day: "FRI", date: "Jul 17", time: "5:30pm", title: "Standard General Admission Pass", venue: "M&T Bank Stadium • Baltimore, MD", rate: 117, badge: "Best Price", views: 112 } },
+        { name: "Luke Combs", status: "Growin Up Tour", vip: { day: "FRI", date: "Jul 24", time: "4:00pm", title: "Backstage Lounge & Meet Pass", venue: "Scottish Gas Murrayfield • Edinburgh, UK", rate: 680, badge: "All-Access Elite", views: 29 }, std: { day: "FRI", date: "Jul 24", time: "5:00pm", title: "Standard Arena Entry Ticket", venue: "Scottish Gas Murrayfield • Edinburgh, UK", rate: 145, badge: "Fast Selling", views: 76 } },
+        { name: "Lainey Wilson", status: "Whirlwind Live", vip: { day: "FRI", date: "Jul 10", time: "3:30pm", title: "VIP Meet & Greet Fan Package", venue: "United Center • Chicago, IL", rate: 580, badge: "Front Row Upgrade", views: 18 }, std: { day: "FRI", date: "Jul 10", time: "7:00pm", title: "Standard Level Admission Ticket", venue: "United Center • Chicago, IL", rate: 95, badge: "Live Tour", views: 52 } },
+        { name: "BTS", status: "Permission To Dance", vip: { day: "SUN", date: "Jul 19", time: "2:00pm", title: "Soundcheck + Backstage Meet Pass", venue: "SoFi Stadium • Los Angeles, CA", rate: 740, badge: "Ultimate Army VIP", views: 104 }, std: { day: "SUN", date: "Jul 19", time: "6:00pm", title: "Standard Bowl Stadium Ticket", venue: "SoFi Stadium • Los Angeles, CA", rate: 195, badge: "High Demand", views: 320 } },
+        { name: "Zendaya", status: "Fashion Week Gala", vip: { day: "MON", date: "Aug 10", time: "5:00pm", title: "VIP Cocktail Hour + Personal Meet Session", venue: "The Plaza Hotel • New York, NY", rate: 720, badge: "Elite A-List", views: 63 }, std: { day: "MON", date: "Aug 10", time: "8:00pm", title: "Standard Ballroom Reception Entry", venue: "The Plaza Hotel • New York, NY", rate: 140, badge: "Strictly Limited", views: 88 } },
+        { name: "Tom Holland", status: "West End Spotlight", vip: { day: "TUE", date: "Aug 11", time: "4:00pm", title: "Backstage Green Room Photo Opportunity", venue: "Duke of York's Theatre • London, UK", rate: 660, badge: "Stage Door VIP", views: 54 }, std: { day: "TUE", date: "Aug 11", time: "7:30pm", title: "Standard Stalls Reserved Entry Seat", venue: "Duke of York's Theatre • London, UK", rate: 95, badge: "Verified Seat", views: 120 } },
+        { name: "Timothée Chalamet", status: "Cinema Festival Exclusive", vip: { day: "THU", date: "Aug 13", time: "3:30pm", title: "Private VIP Meet & Autograph Signing", venue: "Palais des Festivals • Cannes, France", rate: 690, badge: "Red Carpet Access", views: 41 }, std: { day: "THU", date: "Aug 13", time: "6:30pm", title: "Standard Screening General Admission", venue: "Palais des Festivals • Cannes, France", rate: 80, badge: "Main Hall Pass", views: 99 } },
+        { name: "Sydney Sweeney", status: "Studio Showcase Special", vip: { day: "FRI", date: "Aug 14", time: "4:30pm", title: "Exclusive VIP Meet & Press Lounge Pass", venue: "Paramount Studios • Hollywood, CA", rate: 620, badge: "Rising Star Pass", views: 37 }, std: { day: "FRI", date: "Aug 14", time: "7:00pm", title: "Standard Guest Backlot Entry Pass", venue: "Paramount Studios • Hollywood, CA", rate: 70, badge: "General Row", views: 74 } },
+        { name: "Jenna Ortega", status: "Fan Convention Headliner", vip: { day: "SAT", date: "Aug 15", time: "2:00pm", title: "Main Stage Priority VIP Meet & Photo Op", venue: "McCormick Place • Chicago, IL", rate: 600, badge: "Icon VIP Ticket", views: 82 }, std: { day: "SAT", date: "Aug 15", time: "5:30pm", title: "Standard Exhibition Floor Ticket", venue: "McCormick Place • Chicago, IL", rate: 55, badge: "Verified Live", views: 165 } },
+        { name: "Brad Pitt", status: "Exclusive Gala Red Carpet", vip: { day: "FRI", date: "Jul 24", time: "5:00pm", title: "Red Carpet VIP Meet & Reception", venue: "TCL Chinese Theatre • Los Angeles, CA", rate: 720, badge: "Hollywood Legend", views: 15 }, std: { day: "FRI", date: "Jul 24", time: "7:30pm", title: "Standard Premiere Guest Admission", venue: "TCL Chinese Theatre • Los Angeles, CA", rate: 110, badge: "Standard Row", views: 40 } },
+        { name: "Johnny Depp", status: "Private Reception Tour", vip: { day: "SAT", date: "Jul 25", time: "4:00pm", title: "Private Suite Meet & Greet Session", venue: "The Fillmore • Miami, FL", rate: 690, badge: "Premium Lounge", views: 24 }, std: { day: "SAT", date: "Jul 25", time: "8:00pm", title: "Standard Main Floor Entry Pass", venue: "The Fillmore • Miami, FL", rate: 85, badge: "Verified Seating", views: 59 } },
+        { name: "Keanu Reeves", status: "Special Panel Appearance", vip: { day: "THU", date: "Jul 30", time: "3:30pm", title: "VIP Signing Table & Meet Upgrade", venue: "Comic-Con Special Stage • San Diego, CA", rate: 650, badge: "Fan Experience", views: 51 }, std: { day: "THU", date: "Jul 30", time: "6:00pm", title: "Standard Hall Access Presentation Pass", venue: "Comic-Con Special Stage • San Diego, CA", rate: 75, badge: "Limited Supply", views: 98 } },
+        { name: "Leonardo DiCaprio", status: "Charity Foundation Benefit", vip: { day: "SAT", date: "Aug 01", time: "4:30pm", title: "Exclusive Gala Meet & Photo Op", venue: "Lincoln Center • New York, NY", rate: 750, badge: "Ultra Rare Access", views: 12 }, std: { day: "SAT", date: "Aug 01", time: "7:00pm", title: "Standard Tier Auditorium Admission", venue: "Lincoln Center • New York, NY", rate: 150, badge: "Selling Out", views: 36 } },
+        { name: "Ryan Reynolds", status: "Red Carpet Promotion", vip: { day: "FRI", date: "Aug 07", time: "5:00pm", title: "Backstage Meet & Greet Experience", venue: "Metro Toronto Convention Centre • Toronto, ON", rate: 640, badge: "Exclusive Elite", views: 33 }, std: { day: "FRI", date: "Aug 07", time: "8:00pm", title: "Standard Entry Exhibition Pass", venue: "Metro Toronto Convention Centre • Toronto, ON", rate: 65, badge: "Best Value", views: 110 } },
+        { name: "Dwayne Johnson 'The Rock'", status: "Megastar Fan Meet", vip: { day: "SAT", date: "Aug 08", time: "3:00pm", title: "VIP Main Lounge Meet & Greet Pass", venue: "Georgia World Congress Center • Atlanta, GA", rate: 675, badge: "Megastar Suite", views: 48 }, std: { day: "SAT", date: "Aug 08", time: "6:00pm", title: "Standard Level General Admission", venue: "Georgia World Congress Center • Atlanta, GA", rate: 70, badge: "Verified Live", views: 130 } },
+        { name: "Scarlett Johansson", status: "Stage Premiere", vip: { day: "FRI", date: "Aug 14", time: "4:00pm", title: "Private Guest Suite Meet & Greet", venue: "Radio City Music Hall • New York, NY", rate: 660, badge: "VIP Elite Row", views: 21 }, std: { day: "FRI", date: "Aug 14", time: "7:30pm", title: "Standard Orchestra Layout Pass", venue: "Radio City Music Hall • New York, NY", rate: 125, badge: "Almost Full", views: 64 } },
+        { name: "Hugh Jackman", status: "Broadway Live Special", vip: { day: "SAT", date: "Aug 15", time: "4:00pm", title: "Backstage Photo Session & Meet Pass", venue: "United Center • Chicago, IL", rate: 610, badge: "Star Treatment", views: 19 }, std: { day: "SAT", date: "Aug 15", time: "8:00pm", title: "Standard Floor Bowl Seating Pass", venue: "United Center • Chicago, IL", rate: 90, badge: "Fast Selling", views: 82 } },
+        { name: "Tom Hanks", status: "Legend Dinner Speaker", vip: { day: "THU", date: "Aug 20", time: "3:00pm", title: "Private Backstage Greeting Layout", venue: "Ryman Auditorium • Nashville, TN", rate: 620, badge: "Legend Elite", views: 9 }, std: { day: "THU", date: "Aug 20", time: "7:00pm", title: "Standard Auditorium Balcony Pass", venue: "Ryman Auditorium • Nashville, TN", rate: 80, badge: "Standard Value", views: 41 } },
+        { name: "Jennifer Aniston", status: "Studio Guest Panel", vip: { day: "FRI", date: "Aug 21", time: "4:30pm", title: "VIP Private Soundstage Meet & Greet", venue: "Warner Bros. Studios • Burbank, CA", rate: 630, badge: "Exclusive Pass", views: 31 }, std: { day: "FRI", date: "Aug 21", time: "7:00pm", title: "Standard Backlot Entry Ticket", venue: "Warner Bros. Studios • Burbank, CA", rate: 75, badge: "Verified Spot", views: 73 } },
+        { name: "Will Smith", status: "Main Arena Spotlight", vip: { day: "SAT", date: "Aug 22", time: "5:00pm", title: "Green Room Meet & Greet Upgrade", venue: "The Anthem • Washington, DC", rate: 590, badge: "Limited Supply", views: 27 }, std: { day: "SAT", date: "Aug 22", time: "8:00pm", title: "Standard General Admission Floor", venue: "The Anthem • Washington, DC", rate: 85, badge: "Selling Fast", views: 90 } },
+        { name: "Noah Fearnley", status: "Fan Network Gala", vip: { day: "FRI", date: "Aug 28", time: "4:00pm", title: "Official Fan Meet & Greet Package", venue: "Convention Center • Dallas, TX", rate: 450, badge: "Special Guest", views: 56 }, std: { day: "FRI", date: "Aug 28", time: "7:00pm", title: "Standard Main Floor Pass", venue: "Convention Center • Dallas, TX", rate: 55, badge: "Best Rate", views: 104 } },
+        { name: "Eric Winter", status: "Convention Autographs", vip: { day: "SAT", date: "Aug 29", time: "3:30pm", title: "VIP Photo Op & Autograph Meet", venue: "Jacob Javits Center • New York, NY", rate: 480, badge: "Fan Package", views: 40 }, std: { day: "SAT", date: "Aug 29", time: "6:00pm", title: "Standard Event Entry Access", venue: "Jacob Javits Center • New York, NY", rate: 60, badge: "General Pass", views: 85 } },
+        { name: "Patrick Mahomes", status: "Championship Tour VIP", vip: { day: "FRI", date: "Sep 18", time: "4:00pm", title: "VIP Field Access + Personal Meet Session", venue: "Arrowhead Stadium • Kansas City, MO", rate: 750, badge: "MVP All-Access", views: 94 }, std: { day: "FRI", date: "Sep 18", time: "7:30pm", title: "Standard Club Level Seating Pass", venue: "Arrowhead Stadium • Kansas City, MO", rate: 160, badge: "Selling Out", views: 215 } },
+        { name: "LeBron James", status: "King's Academy Access", vip: { day: "SAT", date: "Sep 19", time: "3:00pm", title: "VIP Courtside Lounge Meet & Greet", venue: "Crypto.com Arena • Los Angeles, CA", rate: 750, badge: "King James VIP", views: 132 }, std: { day: "SAT", date: "Sep 19", time: "6:30pm", title: "Standard Lower Bowl Grandstand Ticket", venue: "Crypto.com Arena • Los Angeles, CA", rate: 145, badge: "High Demand", views: 280 } },
+        { name: "Lionel Messi", status: "Inter Stadium Reception", vip: { day: "SUN", date: "Sep 20", time: "3:30pm", title: "Exclusive Player Tunnel VIP Photo Meet", venue: "Chase Stadium • Fort Lauderdale, FL", rate: 750, badge: "GOAT Premium Pass", views: 176 }, std: { day: "SUN", date: "Sep 20", time: "7:00pm", title: "Standard Seating Stadium Section Pass", venue: "Chase Stadium • Fort Lauderdale, FL", rate: 180, badge: "Fast Selling", views: 410 } },
+        { name: "Cristiano Ronaldo", status: "Global Legend Gala", vip: { day: "TUE", date: "Sep 22", time: "5:00pm", title: "Private Executive Lounge VIP Meet Pass", venue: "NRG Stadium • Houston, TX", rate: 750, badge: "CR7 Elite Lounge", views: 198 }, std: { day: "TUE", date: "Sep 22", time: "8:30pm", title: "Standard Arena Entry Level Pass", venue: "NRG Stadium • Houston, TX", rate: 175, badge: "Almost Empty", views: 330 } },
+        { name: "Caitlin Clark", status: "Hoop Star Meet Tour", vip: { day: "FRI", date: "Sep 25", time: "4:00pm", title: "Pre-Game Court Meet & Greet Upgrade", venue: "Gainbridge Fieldhouse • Indianapolis, IN", rate: 580, badge: "Record Breaker VIP", views: 89 }, std: { day: "FRI", date: "Sep 25", time: "7:00pm", title: "Standard Lower Level Game Pass", venue: "Gainbridge Fieldhouse • Indianapolis, IN", rate: 85, badge: "Verified Ticket", views: 195 } },
+        { name: "Conor McGregor", status: "Fight Week Meet Event", vip: { day: "SAT", date: "Sep 26", time: "5:30pm", title: "VIP Press Room Meet & Autograph Pass", venue: "T-Mobile Arena • Las Vegas, NV", rate: 710, badge: "Champ-Champ Pass", views: 121 }, std: { day: "SAT", date: "Sep 26", time: "9:00pm", title: "Standard Arena Admission Bowl Ticket", venue: "T-Mobile Arena • Las Vegas, NV", rate: 120, badge: "Resale Active", views: 245 } },
+        { name: "Rhea Ripley", status: "WWE Live Backstage", vip: { day: "FRI", date: "Sep 04", time: "5:00pm", title: "Pre-Match Backstage Meet & Greet", venue: "Allstate Arena • Chicago, IL", rate: 540, badge: "Mami Elite Pass", views: 88 }, std: { day: "FRI", date: "Sep 04", time: "7:30pm", title: "Standard Bowl Match Seat Ticket", venue: "Allstate Arena • Chicago, IL", rate: 95, badge: "Ringside Active", views: 210 } },
+        { name: "Becky Lynch", status: "WWE Priority Ring", vip: { day: "SAT", date: "Sep 05", time: "4:30pm", title: "Official VIP Ring Meet & Greet", venue: "TD Garden • Boston, MA", rate: 520, badge: "The Man Experience", views: 61 }, std: { day: "SAT", date: "Sep 05", time: "7:00pm", title: "Standard Arena Tier Entry Ticket", venue: "TD Garden • Boston, MA", rate: 85, badge: "High Demand", views: 174 } },
+        { name: "Charlotte Flair", status: "WWE Hall VIP Access", vip: { day: "FRI", date: "Sep 11", time: "5:00pm", title: "Backstage Photo Session VIP Meet", venue: "Kia Forum • Los Angeles, CA", rate: 500, badge: "Queen Access", views: 43 }, std: { day: "FRI", date: "Sep 11", time: "7:30pm", title: "Standard Grandstand Admission Pass", venue: "Kia Forum • Los Angeles, CA", rate: 90, badge: "Selling Fast", views: 155 } },
+        { name: "Bayley", status: "WWE Fan Priority Layout", vip: { day: "SAT", date: "Sep 12", time: "4:00pm", title: "Fan-Zone Priority Meet & Greet Pass", venue: "Toyota Center • Houston, TX", rate: 460, badge: "Role Model Pass", views: 35 }, std: { day: "SAT", date: "Sep 12", time: "6:30pm", title: "Standard General Event Pass", venue: "Toyota Center • Houston, TX", rate: 75, badge: "Standard Floor", views: 118 } }
+    ];
+
+    function initializeCelebrityHub() {
+        const root = document.getElementById('celebrity-hub-root');
+        
+        masterCelebrityDataset.forEach((cel, idx) => {
+            const block = document.createElement('section');
+            block.className = 'celebrity-section';
+            
+            block.innerHTML = `
+                <div class="celebrity-header">
+                    <h2>${cel.name}</h2>
+                    <span>🔥 ${cel.status}</span>
+                </div>
+                
+                <div class="ticket-row vip-tier">
+                    <div class="date-badge">
+                        <span class="day-lbl">${cel.vip.day}</span>
+                        <span class="date-lbl">${cel.vip.date}</span>
+                        <span class="time-lbl">${cel.vip.time}</span>
+                    </div>
+                    <div class="details-block">
+                        <span class="tier-badge vip">👑 VIP Experience</span>
+                        <div class="pass-name">${cel.vip.title}</div>
+                        <div class="venue-lbl">${cel.vip.venue}</div>
+                        <div class="live-counter">${cel.vip.views} fans purchasing right now</div>
+                    </div>
+                    <div class="actions-block">
+                        <div class="price-display">
+                            <span class="price-val" id="total-val-vip-${idx}">$${cel.vip.rate}</span>
+                            <span class="price-lbl">Total Cost</span>
+                        </div>
+                        <select class="qty-box" id="qty-input-vip-${idx}" onchange="recalculateRow('vip-${idx}', ${cel.vip.rate}, '${cel.name} ${cel.vip.title}', '${cel.vip.venue}')">
+                            <option value="1">1 Pass</option>
+                            <option value="2">2 Passes</option>
+                            <option value="3">3 Passes</option>
+                            <option value="4">4 Passes</option>
+                        </select>
+                        <button onclick="triggerCheckout('vip-${idx}')" class="buy-btn">Select</button>
+                    </div>
+                </div>
+
+                <div class="ticket-row">
+                    <div class="date-badge">
+                        <span class="day-lbl">${cel.std.day}</span>
+                        <span class="date-lbl">${cel.std.date}</span>
+                        <span class="time-lbl">${cel.std.time}</span>
+                    </div>
+                    <div class="details-block">
+                        <span class="tier-badge std">🎟️ Standard Pass</span>
+                        <div class="pass-name">${cel.std.title}</div>
+                        <div class="venue-lbl">${cel.std.venue}</div>
+                        <div class="live-counter">${cel.std.views} viewers active</div>
+                    </div>
+                    <div class="actions-block">
+                        <div class="price-display">
+                            <span class="price-val" id="total-val-std-${idx}">$${cel.std.rate}</span>
+                            <span class="price-lbl">Total Cost</span>
+                        </div>
+                        <select class="qty-box" id="qty-input-std-${idx}" onchange="recalculateRow('std-${idx}', ${cel.std.rate}, '${cel.name} ${cel.std.title}', '${cel.std.venue}')">
+                            <option value="1">1 Pass</option>
+                            <option value="2">2 Passes</option>
+                            <option value="3">3 Passes</option>
+                            <option value="4">4 Passes</option>
+                        </select>
+                        <button onclick="triggerCheckout('std-${idx}')" class="buy-btn">Select</button>
+                    </div>
+                </div>
+            `;
+            root.appendChild(block);
+        });
+    }
+
+    function recalculateRow(stringId, basePrice, fullTitle, venueDetail) {
+        const currentQty = parseInt(document.getElementById(`qty-input-${stringId}`).value);
+        const absoluteCost = basePrice * currentQty;
+        document.getElementById(`total-val-${stringId}`).innerText = `$${absoluteCost}`;
+    }
+
+    // Handles validation alert and directs to the newly updated checkout username
+    function triggerCheckout(stringId) {
+        const proceed = confirm("Would you like to proceed to payment?");
+        if (proceed) {
+            window.location.href = telegramLink;
+        }
+    }
+
+    function toggleChatWindow() {
+        document.getElementById('chatSupportWindow').classList.toggle('active');
+    }
+
+    function sendUserChatMessage() {
+        const input = document.getElementById('chatInputField');
+        const flow = document.getElementById('chatMessageFlow');
+        const txt = input.value.trim();
+        if (txt === "") return;
+
+        const uBub = document.createElement('div');
+        uBub.className = 'chat-bubble user';
+        uBub.innerText = txt;
+        flow.appendChild(uBub);
+        input.value = "";
+        flow.scrollTop = flow.scrollHeight;
+
+        setTimeout(() => {
+            const sBub = document.createElement('div');
+            sBub.className = 'chat-bubble system';
+            sBub.innerText = "All connection portals are secure. An active support agent is reviewing your message regarding booking verification and will respond instantly.";
+            flow.appendChild(sBub);
+            flow.scrollTop = flow.scrollHeight;
+        }, 1000);
+    }
+
+    initializeCelebrityHub();
+</script>
